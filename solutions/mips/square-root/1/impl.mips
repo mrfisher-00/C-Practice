@@ -1,0 +1,21 @@
+# | Register | Usage     | Type    | Description                |
+# | -------- | --------- | ------- | -------------------------- |
+# | `$a0`    | input     | integer | radicand                   |
+# | `$v0`    | output    | integer | square root                |
+# | `$t0-9`  | temporary | any     | used for temporary storage |
+
+.globl  square_root
+
+square_root:
+move $v0, $zero
+addi $sp, $sp, -4
+sw $a0, 0($sp)
+        loop:   
+                lw $s0, 0($sp)
+                addi $v0, $v0, 1
+                div $s0,$s0,$v0
+                beq $v0,$s0, return
+                b loop
+return:
+        addi $sp, $sp, 4
+        jr $ra
