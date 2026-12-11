@@ -1,0 +1,32 @@
+# | Register | Usage     | Type    | Description                |
+# | -------- | --------- | ------- | -------------------------- |
+# | `$a0`    | input     | integer | x                          |
+# | `$a1`    | input     | integer | y                          |
+# | `$v0`    | output    | integer | points earned              |
+# | `$t0-9`  | temporary | any     | used for temporary storage |
+
+.globl score
+
+score:
+        mul $a0, $a0, $a0
+        mul $a1, $a1, $a1
+        add $t0, $a1, $a0
+tenPoints:
+        slti $t5, $t0, 2
+        beq $t5, $zero, fivePoints
+        li $v0, 10
+        b end
+fivePoints:
+        slti $t5, $t0, 26
+        beq $t5, $zero, onePoint
+        li $v0, 5
+        b end
+onePoint:
+        slti $t5, $t0, 101
+        beq $t5, $zero, zeroPoints
+        li $v0, 1
+        b end
+zeroPoints:
+        move $v0, $zero
+end:
+        jr $ra
