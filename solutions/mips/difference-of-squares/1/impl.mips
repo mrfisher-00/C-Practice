@@ -1,0 +1,38 @@
+# | Register | Usage     | Type    | Purpose                    |
+# | -------- | --------- | ------- | -------------------------- |
+# | `$a0`    | input     | integer | given value                |
+# | `$v0`    | output    | integer | difference of squares      |
+# | `$t0-9`  | temporary | any     | used for temporary storage |
+
+.globl difference_of_squares
+
+difference_of_squares:
+addi $sp, $sp, -16
+sw $a0, 0($sp)
+sw $s0, 4($sp)
+sw $s2, 8($sp)
+sw $s3, 12($sp)
+move $s0, $zero 
+move $s3, $zero 
+        square_of_sum:
+        beq $a0, $zero, sum_of_squares
+        add $s0, $s0, $a0
+        addi $a0, $a0, -1
+        b square_of_sum
+        sum_of_squares:
+        lw $a0, 0($sp)
+loop:
+        beq $a0, $zero, end
+        mul $s2, $a0, $a0
+        add $s3, $s3, $s2
+        addi $a0, $a0, -1
+        b loop        
+end:    
+        mul $s0, $s0, $s0 ## squaring from above
+        sub $v0, $s0, $s3 
+        lw $a0, 0($sp)
+        lw $s0, 4($sp)
+        lw $s2, 8($sp)
+        lw $s3, 12($sp)
+        addi $sp, $sp, 16
+        jr $ra
